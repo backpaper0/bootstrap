@@ -1,0 +1,72 @@
+# Docker 公式の apt リポジトリ
+[bootstrap.apt.sources.docker]
+uris = "https://download.docker.com/linux/ubuntu"
+components = "stable"
+key = "https://download.docker.com/linux/ubuntu/gpg"
+fingerprint = "9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88"
+
+[bootstrap.packages]
+"apt:git" = "latest"
+# Zsh を apt でインストールする
+"apt:zsh" = "latest"
+
+"apt:docker-ce" = "latest"
+"apt:docker-ce-cli" = "latest"
+"apt:docker-compose-plugin" = "latest"
+"apt:docker-buildx-plugin" = "latest"
+
+# この 2 行は Rootless Docker のセットアップに必要なパッケージ。
+# Rootful Docker を使うだけなら不要。
+"apt:docker-ce-rootless-extras" = "latest"
+"apt:uidmap" = "latest"
+
+# ユーザーのログインシェルを Zsh に変更する
+[bootstrap.user]
+login_shell = "/usr/bin/zsh"
+
+# Zsh 起動時に mise を有効化する
+[bootstrap.mise_shell_activate]
+zsh = true
+
+[bootstrap.repos]
+# dotfiles リポジトリを ~/dotfiles に clone する
+"~/dotfiles" = { url = "https://github.com/backpaper0/dotfiles.git" }
+
+[dotfiles]
+# curl https://mise.run | sh でインストールした mise（~/.local/bin/mise）を Zsh から使えるようにする
+"~/.zshenv/local-bin" = { line = 'export PATH="$HOME/.local/bin:$PATH"' }
+# Zsh 起動時に dotfiles リポジトリの zshrc を読み込む
+"~/.zshrc/source-my-zshrc" = { line = 'source "$HOME/dotfiles/zshrc"' }
+
+[tasks.bootstrap]
+description = "Rootless Docker をセットアップする"
+hide = true
+skip_if = "docker context inspect rootless > /dev/null 2>&1"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+user="$(id -un)"
+
+# subuid / subgid を追加（未登録の場合のみ）
+if ! grep -q "^${user}:" /etc/subuid; then
+  sudo usermod --add-subuids 100000-165535 "$user"
+fi
+if ! grep -q "^${user}:" /etc/subgid; then
+  sudo usermod --add-subgids 100000-165535 "$user"
+fi
+
+# linger を有効化（ログインセッションの有無に関係なく Rootless dockerd を動かす）
+sudo loginctl enable-linger "$user"
+
+# Rootless の docker.service をセットアップ
+dockerd-rootless-setuptool.sh install
+'''
+
+# Rootful の Docker デーモンは止めて、自動起動もしない
+[bootstrap.services.docker]
+state = "stopped"
+enabled = false
+
+[bootstrap.services."docker.socket"]
+state = "stopped"
+enabled = false
