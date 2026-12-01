@@ -1,0 +1,15 @@
+[bootstrap.mise_shell_activate]
+zsh = true
+bash = true
+
+[bootstrap.repos]
+# dotfiles リポジトリを ~/dotfiles に clone する
+"~/dotfiles" = { url = "https://github.com/backpaper0/dotfiles.git" }
+
+[dotfiles]
+# curl https://mise.run | sh でインストールした mise（~/.local/bin/mise）を Zsh から使えるようにする
+"~/.zshenv/local-bin" = { line = 'export PATH="$HOME/.local/bin:$PATH"' }
+# Zsh 起動時に dotfiles リポジトリの zshrc を読み込む
+"~/.zshrc/source-my-zshrc" = { line = 'source "$HOME/dotfiles/zshrc"' }
+
+"~/.config/starship.toml" = { source = '~/dotfiles/config/starship.toml' }

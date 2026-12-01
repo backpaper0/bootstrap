@@ -1,0 +1,63 @@
+# Docker 公式の apt リポジトリ
+[bootstrap.apt.sources.docker]
+uris = "https://download.docker.com/linux/ubuntu"
+components = "stable"
+key = "https://download.docker.com/linux/ubuntu/gpg"
+fingerprint = "9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88"
+
+[bootstrap.packages]
+"apt:git" = "latest"
+"apt:zsh" = "latest"
+"apt:starship" = "latest"
+"apt:fzf" = "latest"
+
+"apt:docker-ce" = "latest"
+"apt:docker-ce-cli" = "latest"
+"apt:docker-compose-plugin" = "latest"
+"apt:docker-buildx-plugin" = "latest"
+
+# この 2 行は Rootless Docker のセットアップに必要なパッケージ。
+# Rootful Docker を使うだけなら不要。
+"apt:docker-ce-rootless-extras" = "latest"
+"apt:uidmap" = "latest"
+
+# ユーザーのログインシェルを Zsh に変更する
+[bootstrap.user]
+login_shell = "/usr/bin/zsh"
+
+# Rootful の Docker デーモンは止めて、自動起動もしない
+[bootstrap.services.docker]
+state = "stopped"
+enabled = false
+
+[bootstrap.services."docker.socket"]
+state = "stopped"
+enabled = false
+
+[tasks.bootstrap]
+depends = ["bootstrap:rootless-docker"]
+hide = true
+
+[tasks."bootstrap:rootless-docker"]
+description = "Rootless Docker をセットアップする"
+hide = true
+skip_if = "docker context inspect rootless > /dev/null 2>&1"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+user="$(id -un)"
+
+# subuid / subgid を追加（未登録の場合のみ）
+if ! grep -q "^${user}:" /etc/subuid; then
+  sudo usermod --add-subuids 100000-165535 "$user"
+fi
+if ! grep -q "^${user}:" /etc/subgid; then
+  sudo usermod --add-subgids 100000-165535 "$user"
+fi
+
+# linger を有効化（ログインセッションの有無に関係なく Rootless dockerd を動かす）
+sudo loginctl enable-linger "$user"
+
+# Rootless の docker.service をセットアップ
+dockerd-rootless-setuptool.sh install
+'''
