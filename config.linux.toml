@@ -40,7 +40,7 @@ url = "{{ get_env(name="GIT_URL_DOTFILES", default="https://github.com/backpaper
 
 
 [dotfiles]
-"~/.zshenv/local-bin" = { line = 'export PATH="$HOME/.local/bin:$PATH"' }
+"~/.zshenv" = { source = '~/dotfiles/zshenv' }
 "~/.zshrc/source-my-zshrc" = { line = 'source "$HOME/dotfiles/zshrc.linux.zsh"' }
 "~/.config/starship.toml" = { source = '~/dotfiles/config/starship.toml' }
 
