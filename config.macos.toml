@@ -1,0 +1,32 @@
+[bootstrap.packages]
+"brew:curl" = "latest"
+"brew:ffmpeg" = "latest"
+"brew:fzf" = "latest"
+"brew:git-lfs" = "latest"
+"brew:git" = "latest"
+"brew:gnupg" = "latest"
+"brew:pinentry-mac" = "latest"
+"brew:starship" = "latest"
+"brew:zsh-syntax-highlighting" = "latest"
+"brew:lazygit" = "latest"
+
+"brew-cask:ghostty" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:orbstack" = "latest"
+"brew-cask:visual-studio-code" = "latest"
+
+
+# dotfiles リポジトリを ~/dotfiles に clone する
+[bootstrap.repos."~/dotfiles"]
+url = "{{ get_env(name="GIT_URL_DOTFILES", default="https://github.com/backpaper0/dotfiles.git") }}"
+
+
+[dotfiles]
+"~/.zshenv/local-bin" = { line = 'export PATH="$HOME/.local/bin:$PATH"' }
+"~/.zshrc/source-my-zshrc" = { line = 'source "$HOME/dotfiles/zshrc-macos"' }
+"~/.config/starship.toml" = { source = '~/dotfiles/config/starship.toml' }
+
+
+[bootstrap.mise_shell_activate]
+zsh = true
+bash = true
