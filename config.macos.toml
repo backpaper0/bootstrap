@@ -18,7 +18,7 @@
 
 # dotfiles リポジトリを ~/dotfiles に clone する
 [bootstrap.repos."~/dotfiles"]
-url = "{{ get_env(name="GIT_URL_DOTFILES", default="https://github.com/backpaper0/dotfiles.git") }}"
+url = '{{ get_env(name="GIT_URL_DOTFILES", default="https://github.com/backpaper0/dotfiles.git") }}'
 
 
 [dotfiles]
