@@ -2,7 +2,6 @@
 "apt:fonts-noto-cjk" = "latest"
 "apt:fzf" = "latest"
 "apt:git" = "latest"
-"apt:google-chrome-stable" = "latest"
 "apt:lazygit" = "latest"
 "apt:starship" = "latest"
 "apt:vim" = "latest"
