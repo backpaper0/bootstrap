@@ -65,6 +65,7 @@ url = '{{ get_env(name="GIT_URL_DOTFILES", default="https://github.com/backpaper
 "~/.zshenv" = { source = '~/dotfiles/zshenv' }
 "~/.zshrc/source-my-zshrc" = { line = 'source "$HOME/dotfiles/zshrc.linux.zsh"' }
 "~/.config/starship.toml" = { source = '~/dotfiles/config/starship.toml' }
+"~/.config/herdr/config.toml" = { source = '~/dotfiles/config/herdr/config.toml' }
 
 
 [bootstrap.mise_shell_activate]
