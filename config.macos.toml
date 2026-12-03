@@ -5,15 +5,25 @@
 "brew:git-lfs" = "latest"
 "brew:git" = "latest"
 "brew:gnupg" = "latest"
+"brew:jq" = "latest"
+"brew:lazygit" = "latest"
 "brew:pinentry-mac" = "latest"
+"brew:ripgrep" = "latest"
 "brew:starship" = "latest"
 "brew:zsh-syntax-highlighting" = "latest"
-"brew:lazygit" = "latest"
 
+"brew-cask:claude-code" = "latest"
 "brew-cask:ghostty" = "latest"
 "brew-cask:google-chrome" = "latest"
 "brew-cask:orbstack" = "latest"
 "brew-cask:visual-studio-code" = "latest"
+
+
+[bootstrap.directories."~/.claude"]
+
+
+[bootstrap.files."~/.claude/settings.json"]
+source = "assets/claude/settings.json"
 
 
 # dotfiles リポジトリを ~/dotfiles に clone する
@@ -30,3 +40,17 @@ url = '{{ get_env(name="GIT_URL_DOTFILES", default="https://github.com/backpaper
 [bootstrap.mise_shell_activate]
 zsh = true
 bash = true
+
+
+[tools]
+herdr = "latest"
+
+
+[tasks.bootstrap]
+depends = ["bootstrap:herdr-integration-claude-code"]
+hide = true
+
+[tasks."bootstrap:herdr-integration-claude-code"]
+hide = true
+skip_if = "herdr integration status | grep claude | grep -v 'not installed' > /dev/null 2>&1"
+run = "herdr integration install claude"

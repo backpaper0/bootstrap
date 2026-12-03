@@ -1,12 +1,18 @@
 [bootstrap.packages]
+"apt:curl" = "latest"
 "apt:fonts-noto-cjk" = "latest"
 "apt:fzf" = "latest"
 "apt:git" = "latest"
+"apt:gnupg" = "latest"
+"apt:jq" = "latest"
 "apt:lazygit" = "latest"
+"apt:ripgrep" = "latest"
 "apt:starship" = "latest"
 "apt:vim" = "latest"
 "apt:zsh-syntax-highlighting" = "latest"
 "apt:zsh" = "latest"
+
+"apt:claude-code" = "latest"
 
 "apt:docker-ce" = "latest"
 "apt:docker-ce-cli" = "latest"
@@ -16,12 +22,29 @@
 "apt:uidmap" = "latest" # Required for Rootless Docker
 
 
+# Claude Code 公式の apt リポジトリ
+# 参考: https://code.claude.com/docs/ja/setup#install-with-linux-package-managers
+[bootstrap.apt.sources.claude-code]
+uris = "https://downloads.claude.ai/claude-code/apt/stable"
+suites = "stable"
+components = "main"
+key = "https://downloads.claude.ai/keys/claude-code.asc"
+fingerprint = "31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE"
+
+
 # Docker 公式の apt リポジトリ
 [bootstrap.apt.sources.docker]
 uris = "https://download.docker.com/linux/ubuntu"
 components = "stable"
 key = "https://download.docker.com/linux/ubuntu/gpg"
 fingerprint = "9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88"
+
+
+[bootstrap.directories."~/.claude"]
+
+
+[bootstrap.files."~/.claude/settings.json"]
+source = "assets/claude/settings.json"
 
 
 # Rootful の Docker デーモンは止めて、自動起動もしない
@@ -53,6 +76,15 @@ bash = true
 login_shell = "/usr/bin/zsh"
 
 
+[tools]
+herdr = "latest"
+
+
 [tasks.bootstrap]
-depends = ["bootstrap:rootless-docker"]
+depends = ["bootstrap:rootless-docker", "bootstrap:herdr-integration-claude-code"]
 hide = true
+
+[tasks."bootstrap:herdr-integration-claude-code"]
+hide = true
+skip_if = "herdr integration status | grep claude | grep -v 'not installed' > /dev/null 2>&1"
+run = "herdr integration install claude"
