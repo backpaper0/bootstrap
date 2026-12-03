@@ -1,0 +1,30 @@
+[bootstrap.directories."~/.claude"]
+
+
+[bootstrap.files."~/.claude/settings.json"]
+source = "assets/claude/settings.json"
+
+
+[bootstrap.repos."~/dotfiles"]
+url = '{{ get_env(name="GIT_URL_DOTFILES", default="https://github.com/backpaper0/dotfiles.git") }}'
+
+
+[dotfiles]
+"~/.zshenv" = { source = '~/dotfiles/zshenv' }
+"~/.config/starship.toml" = { source = '~/dotfiles/config/starship.toml' }
+"~/.config/herdr/config.toml" = { source = '~/dotfiles/config/herdr/config.toml' }
+
+
+[bootstrap.mise_shell_activate]
+zsh = true
+bash = true
+
+
+[tools]
+herdr = "latest"
+
+
+[tasks."bootstrap:herdr-integration-claude-code"]
+hide = true
+skip_if = "herdr integration status | grep claude | grep -v 'not installed' > /dev/null 2>&1"
+run = "herdr integration install claude"
