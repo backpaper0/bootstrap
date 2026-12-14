@@ -9,6 +9,7 @@
 "apt:ripgrep" = "latest"
 "apt:socat" = "latest"
 "apt:starship" = "latest"
+"apt:unzip" = "latest"
 "apt:vim" = "latest"
 "apt:zsh-syntax-highlighting" = "latest"
 "apt:zsh" = "latest"
