@@ -9,6 +9,7 @@
 "brew:lazygit" = "latest"
 "brew:pinentry-mac" = "latest"
 "brew:ripgrep" = "latest"
+"brew:socat" = "latest"
 "brew:starship" = "latest"
 "brew:zsh-syntax-highlighting" = "latest"
 
