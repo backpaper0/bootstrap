@@ -15,6 +15,7 @@ bash = true
 
 
 [tools]
+fnox = "latest"
 herdr = "latest"
 
 
