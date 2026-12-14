@@ -1,0 +1,20 @@
+[bootstrap.settings.git.color]
+ui = "auto"
+
+[bootstrap.settings.git.alias]
+br = "branch"
+ca = "commit --amend --no-edit --reset-author"
+ci = "commit"
+co = "checkout"
+st = "status"
+
+[bootstrap.settings.git.core]
+editor = "vim"
+quotepath = false
+
+[bootstrap.settings.git.fetch]
+prune = true
+pruneTags = true
+
+[bootstrap.settings.git.init]
+defaultBranch = "main"
