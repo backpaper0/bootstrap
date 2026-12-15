@@ -16,6 +16,8 @@ bash = true
 
 [tools]
 fnox = "latest"
+gh = "latest"
+glab = "latest"
 herdr = "latest"
 
 
