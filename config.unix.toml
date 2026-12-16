@@ -3,10 +3,11 @@ url = '{{ get_env(name="GIT_URL_DOTFILES", default="https://github.com/backpaper
 
 
 [dotfiles]
-"~/.zshenv" = { source = '~/dotfiles/zshenv' }
-"~/.config/starship.toml" = { source = '~/dotfiles/config/starship.toml' }
-"~/.config/herdr/config.toml" = { source = '~/dotfiles/config/herdr/config.toml' }
 "~/.claude/settings.json/shared" = { source = '~/dotfiles/claude/settings.json', merge = true }
+"~/.config/herdr/config.toml" = { source = '~/dotfiles/config/herdr/config.toml' }
+"~/.config/starship.toml" = { source = '~/dotfiles/config/starship.toml' }
+"~/.config/vim/vimrc" = { source = "~/dotfiles/config/vim/vimrc" }
+"~/.zshenv" = { source = '~/dotfiles/zshenv' }
 
 
 [bootstrap.mise_shell_activate]
