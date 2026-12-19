@@ -9,10 +9,11 @@
 "apt:ripgrep" = "latest"
 "apt:socat" = "latest"
 "apt:starship" = "latest"
+"apt:ttyd" = "latest"
 "apt:unzip" = "latest"
 "apt:vim" = "latest"
-"apt:zsh-syntax-highlighting" = "latest"
 "apt:zsh" = "latest"
+"apt:zsh-syntax-highlighting" = "latest"
 
 "apt:claude-code" = "latest"
 
