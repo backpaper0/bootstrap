@@ -1,17 +1,22 @@
 [bootstrap.packages]
+"apt:build-essential" = "latest"
 "apt:curl" = "latest"
+"apt:fd-find" = "latest"
 "apt:fonts-noto-cjk" = "latest"
 "apt:fzf" = "latest"
 "apt:git" = "latest"
 "apt:gnupg" = "latest"
 "apt:jq" = "latest"
 "apt:lazygit" = "latest"
+"apt:neovim" = "latest"
 "apt:ripgrep" = "latest"
 "apt:socat" = "latest"
 "apt:starship" = "latest"
+"apt:trash-cli" = "latest"
 "apt:ttyd" = "latest"
 "apt:unzip" = "latest"
 "apt:vim" = "latest"
+"apt:wget" = "latest"
 "apt:zsh" = "latest"
 "apt:zsh-syntax-highlighting" = "latest"
 
@@ -62,7 +67,7 @@ login_shell = "/usr/bin/zsh"
 
 
 [tasks.bootstrap]
-depends = ["bootstrap:rootless-docker", "bootstrap:herdr-integration-claude-code"]
+depends = ["bootstrap:rootless-docker", "bootstrap:herdr-integration-claude-code", "bootstrap:lazyvim"]
 hide = true
 
 [tasks."bootstrap:rootless-docker"]
@@ -87,4 +92,13 @@ sudo loginctl enable-linger "$user"
 
 # Rootless の docker.service をセットアップ
 dockerd-rootless-setuptool.sh install
+'''
+
+[tasks."bootstrap:lazyvim"]
+description = "LazyVim をインストールする"
+hide = true
+skip_if = "test -d ~/.config/nvim"
+run = '''
+git clone https://github.com/LazyVim/starter.git ~/.config/nvim
+rm -rf ~/.config/nvim/.git
 '''
