@@ -4,10 +4,11 @@ url = '{{ get_env(name="GIT_URL_DOTFILES", default="https://github.com/backpaper
 
 [dotfiles]
 "~/.claude/settings.json/shared" = { source = '~/dotfiles/claude/settings.json', merge = true }
+"~/.config/crit/config.json" = { source = '~/dotfiles/config/crit/config.json' }
 "~/.config/herdr/config.toml" = { source = '~/dotfiles/config/herdr/config.toml' }
 "~/.config/starship.toml" = { source = '~/dotfiles/config/starship.toml' }
 "~/.config/vim/vimrc" = { source = "~/dotfiles/config/vim/vimrc" }
-"~/.srt-settings.json/shared" = { source = "~/dotfiles/srt-settings.json", merge = true }
+"~/.srt-settings.json/shared" = { source = '~/dotfiles/srt-settings.json', merge = true }
 "~/.zshenv" = { source = '~/dotfiles/zshenv' }
 
 
