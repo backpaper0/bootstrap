@@ -7,6 +7,7 @@ url = '{{ get_env(name="GIT_URL_DOTFILES", default="https://github.com/backpaper
 "~/.config/herdr/config.toml" = { source = '~/dotfiles/config/herdr/config.toml' }
 "~/.config/starship.toml" = { source = '~/dotfiles/config/starship.toml' }
 "~/.config/vim/vimrc" = { source = "~/dotfiles/config/vim/vimrc" }
+"~/.srt-settings.json/shared" = { source = "~/dotfiles/srt-settings.json", merge = true }
 "~/.zshenv" = { source = '~/dotfiles/zshenv' }
 
 
@@ -15,11 +16,19 @@ zsh = true
 bash = true
 
 
+[tool_alias]
+crit = "github:tomasz-tomczyk/crit"
+srt = "npm:@anthropic-ai/sandbox-runtime"
+
+
 [tools]
+crit = "latest"
 fnox = "latest"
 gh = "latest"
 glab = "latest"
 herdr = "latest"
+node = "lts"
+srt = "latest"
 
 
 [tasks."bootstrap:herdr-integration-claude-code"]
