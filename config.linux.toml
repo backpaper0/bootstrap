@@ -20,24 +20,12 @@
 "apt:zsh" = "latest"
 "apt:zsh-syntax-highlighting" = "latest"
 
-"apt:claude-code" = "latest"
-
 "apt:docker-ce" = "latest"
 "apt:docker-ce-cli" = "latest"
 "apt:docker-compose-plugin" = "latest"
 "apt:docker-buildx-plugin" = "latest"
 "apt:docker-ce-rootless-extras" = "latest" # Required for Rootless Docker
 "apt:uidmap" = "latest" # Required for Rootless Docker
-
-
-# Claude Code 公式の apt リポジトリ
-# 参考: https://code.claude.com/docs/ja/setup#install-with-linux-package-managers
-[bootstrap.apt.sources.claude-code]
-uris = "https://downloads.claude.ai/claude-code/apt/stable"
-suites = "stable"
-components = "main"
-key = "https://downloads.claude.ai/keys/claude-code.asc"
-fingerprint = "31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE"
 
 
 # Docker 公式の apt リポジトリ
@@ -67,7 +55,7 @@ login_shell = "/usr/bin/zsh"
 
 
 [tasks.bootstrap]
-depends = ["bootstrap:rootless-docker", "bootstrap:herdr-integration-claude-code", "bootstrap:lazyvim"]
+depends = ["bootstrap:rootless-docker", "bootstrap:herdr-integration-claude-code", "bootstrap:lazyvim", "bootstrap:install-claude-code"]
 hide = true
 
 [tasks."bootstrap:rootless-docker"]

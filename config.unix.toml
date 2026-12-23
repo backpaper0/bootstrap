@@ -36,3 +36,10 @@ srt = "latest"
 hide = true
 skip_if = "herdr integration status | grep claude | grep -v 'not installed' > /dev/null 2>&1"
 run = "herdr integration install claude"
+depends = ["bootstrap:install-claude-code"]
+
+[tasks."bootstrap:install-claude-code"]
+hide = true
+skip_if = "command -v claude >/dev/null 2>&1"
+run = "curl -fsSL https://claude.ai/install.sh | bash"
+

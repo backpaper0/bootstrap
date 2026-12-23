@@ -13,7 +13,6 @@
 "brew:starship" = "latest"
 "brew:zsh-syntax-highlighting" = "latest"
 
-"brew-cask:claude-code" = "latest"
 "brew-cask:ghostty" = "latest"
 "brew-cask:google-chrome" = "latest"
 "brew-cask:orbstack" = "latest"
@@ -25,5 +24,5 @@
 
 
 [tasks.bootstrap]
-depends = ["bootstrap:herdr-integration-claude-code"]
+depends = ["bootstrap:herdr-integration-claude-code", "bootstrap:install-claude-code"]
 hide = true
