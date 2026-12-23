@@ -20,12 +20,20 @@
 "apt:zsh" = "latest"
 "apt:zsh-syntax-highlighting" = "latest"
 
+"apt:claude-code" = { state = "absent" }
+
 "apt:docker-ce" = "latest"
 "apt:docker-ce-cli" = "latest"
 "apt:docker-compose-plugin" = "latest"
 "apt:docker-buildx-plugin" = "latest"
 "apt:docker-ce-rootless-extras" = "latest" # Required for Rootless Docker
 "apt:uidmap" = "latest" # Required for Rootless Docker
+
+
+# Claude Code 公式の apt リポジトリ
+# 参考: https://code.claude.com/docs/ja/setup#install-with-linux-package-managers
+[bootstrap.apt.sources.claude-code]
+state = "absent"
 
 
 # Docker 公式の apt リポジトリ

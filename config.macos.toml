@@ -13,6 +13,7 @@
 "brew:starship" = "latest"
 "brew:zsh-syntax-highlighting" = "latest"
 
+"brew-cask:claude-code" = { state = "absent" }
 "brew-cask:ghostty" = "latest"
 "brew-cask:google-chrome" = "latest"
 "brew-cask:orbstack" = "latest"
