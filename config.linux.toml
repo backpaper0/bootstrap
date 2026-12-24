@@ -29,6 +29,8 @@
 "apt:docker-ce-rootless-extras" = "latest" # Required for Rootless Docker
 "apt:uidmap" = "latest" # Required for Rootless Docker
 
+"apt:google-chrome-stable" = "latest"
+
 
 # Claude Code 公式の apt リポジトリ
 # 参考: https://code.claude.com/docs/ja/setup#install-with-linux-package-managers
@@ -42,6 +44,15 @@ uris = "https://download.docker.com/linux/ubuntu"
 components = "stable"
 key = "https://download.docker.com/linux/ubuntu/gpg"
 fingerprint = "9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88"
+
+
+# Chrome 公式の apt リポジトリ
+[bootstrap.apt.sources.google-chrome]
+uris = "https://dl.google.com/linux/chrome/deb/"
+suites = "stable"
+components = "main"
+key = "https://dl.google.com/linux/linux_signing_key.pub"
+fingerprint = "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796"
 
 
 # Rootful の Docker デーモンは止めて、自動起動もしない
