@@ -43,9 +43,24 @@ qry = "latest"
 hide = true
 skip_if = "herdr integration status | grep claude | grep -v 'not installed' > /dev/null 2>&1"
 run = "herdr integration install claude"
-depends = ["bootstrap:install-claude-code"]
+depends = ["bootstrap:install-claude-code", "bootstrap:install-claude-plugins"]
 
 [tasks."bootstrap:install-claude-code"]
 hide = true
 skip_if = "command -v claude >/dev/null 2>&1"
 run = "curl -fsSL https://claude.ai/install.sh | bash"
+
+[tasks."bootstrap:install-claude-plugins"]
+hide = true
+skip_if = """
+claude plugin list --json | jq -e '
+  any(.id == "qry@qry" and .scope == "user")
+  and any(.id == "mattpocock-skills@claude-plugins-official" and .scope == "user")
+' > /dev/null 2>&1
+"""
+run = """
+claude plugin install mattpocock-skills@claude-plugins-official
+claude plugin marketplace add backpaper0/qry
+claude plugin install qry@qry
+"""
+depends = ["bootstrap:install-claude-code"]

@@ -74,7 +74,7 @@ login_shell = "/usr/bin/zsh"
 
 
 [tasks.bootstrap]
-depends = ["bootstrap:rootless-docker", "bootstrap:herdr-integration-claude-code", "bootstrap:lazyvim", "bootstrap:install-claude-code"]
+depends = ["bootstrap:rootless-docker", "bootstrap:herdr-integration-claude-code", "bootstrap:lazyvim", "bootstrap:install-claude-code", "bootstrap:install-claude-plugins"]
 hide = true
 
 [tasks."bootstrap:rootless-docker"]
