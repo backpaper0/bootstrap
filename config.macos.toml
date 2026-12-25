@@ -25,5 +25,8 @@
 
 
 [tasks.bootstrap]
-depends = ["bootstrap:herdr-integration-claude-code", "bootstrap:install-claude-code"]
+depends = [
+  "bootstrap:herdr-integration-claude-code",
+  "bootstrap:install-claude-code",
+]
 hide = true

@@ -27,7 +27,7 @@
 "apt:docker-compose-plugin" = "latest"
 "apt:docker-buildx-plugin" = "latest"
 "apt:docker-ce-rootless-extras" = "latest" # Required for Rootless Docker
-"apt:uidmap" = "latest" # Required for Rootless Docker
+"apt:uidmap" = "latest"                    # Required for Rootless Docker
 
 "apt:google-chrome-stable" = "latest"
 
@@ -74,7 +74,13 @@ login_shell = "/usr/bin/zsh"
 
 
 [tasks.bootstrap]
-depends = ["bootstrap:rootless-docker", "bootstrap:herdr-integration-claude-code", "bootstrap:lazyvim", "bootstrap:install-claude-code", "bootstrap:install-claude-plugins"]
+depends = [
+  "bootstrap:rootless-docker",
+  "bootstrap:herdr-integration-claude-code",
+  "bootstrap:lazyvim",
+  "bootstrap:install-claude-code",
+  "bootstrap:install-claude-plugins",
+]
 hide = true
 
 [tasks."bootstrap:rootless-docker"]
