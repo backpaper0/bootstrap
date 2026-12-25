@@ -17,8 +17,14 @@ zsh = true
 bash = true
 
 
+[shell_alias]
+mdloom = "mise x node@lts -- npx -y github:backpaper0/mdloom"
+markserve = "mise x uv@latest -- uvx git+https://github.com/backpaper0/markserve.git"
+
+
 [tool_alias]
 crit = "github:tomasz-tomczyk/crit"
+qry = "github:backpaper0/qry"
 srt = "npm:@anthropic-ai/sandbox-runtime"
 
 
@@ -30,6 +36,7 @@ glab = "latest"
 herdr = "latest"
 node = "lts"
 srt = "latest"
+qry = "latest"
 
 
 [tasks."bootstrap:herdr-integration-claude-code"]
@@ -42,4 +49,3 @@ depends = ["bootstrap:install-claude-code"]
 hide = true
 skip_if = "command -v claude >/dev/null 2>&1"
 run = "curl -fsSL https://claude.ai/install.sh | bash"
-
