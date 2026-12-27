@@ -10,6 +10,7 @@
 "apt:lazygit" = "latest"
 "apt:neovim" = "latest"
 "apt:ripgrep" = "latest"
+"apt:pass" = "latest"
 "apt:socat" = "latest"
 "apt:starship" = "latest"
 "apt:trash-cli" = "latest"
