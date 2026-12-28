@@ -77,12 +77,9 @@ url = '{{ get_env(name="GIT_URL_DOTFILES", default="https://github.com/backpaper
 "~/.config/starship.toml" = { source = '~/dotfiles/config/starship.toml' }
 "~/.config/vim/vimrc" = { source = "~/dotfiles/config/vim/vimrc" }
 "~/.srt-settings.json/shared" = { source = '~/dotfiles/srt-settings.json', merge = true }
+"~/.testcontainers.properties/rootless-docker" = { line = 'ryuk.container.privileged=false' }
 "~/.zshenv" = { source = '~/dotfiles/zshenv' }
 "~/.zshrc/source-my-zshrc" = { line = 'source "$HOME/dotfiles/zshrc.linux.zsh"' }
-
-
-[bootstrap.files."~/.testcontainers.properties"]
-content = "ryuk.container.privileged=false\n"
 
 
 [bootstrap.mise_shell_activate]
