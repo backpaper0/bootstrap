@@ -81,6 +81,10 @@ url = '{{ get_env(name="GIT_URL_DOTFILES", default="https://github.com/backpaper
 "~/.zshrc/source-my-zshrc" = { line = 'source "$HOME/dotfiles/zshrc.linux.zsh"' }
 
 
+[bootstrap.files."~/.testcontainers.properties"]
+content = "ryuk.container.privileged=false\n"
+
+
 [bootstrap.mise_shell_activate]
 zsh = true
 bash = true
